@@ -1,19 +1,65 @@
-.mywork div{
-    background-color: rgb(42, 42, 43);
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-.mywork
-{
-    margin: 0 auto;
-    min-height: 100vh;
-    height: auto;
+
+.search {
+  flex: 1 1 280px;
+  min-height: 46px;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 1rem; /* 16px stops iPhones zooming in on focus */
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
 }
-.Header-MyWork {
-    color: rgba(255, 255, 255, 0.822);    
-    margin-right: 25px;
+
+.search:focus {
+  border-color: var(--accent);
 }
-.slick-slide > div{
-    margin: 0 10px;
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.cardGrid{
-    padding-top: 50px;
+
+.filters button {
+  min-height: 46px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.filters button span {
+  opacity: 0.6;
+  margin-left: 4px;
+}
+
+.filters button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.result-count {
+  margin: 14px 0 22px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
 }

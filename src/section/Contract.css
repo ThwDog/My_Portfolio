@@ -1,106 +1,43 @@
-.contact {
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
-    height: auto;
-    z-index: 0;
-    background-color: rgb(42, 42, 43);
+.email-card {
+  margin-bottom: 20px;
+  border-color: var(--accent);
 }
 
-.Header-Contract {
-    display: flex;
-    padding-top: 2%;
-    font-size: clamp(2rem, 8vw, 4.3rem);
-    font-weight: 600;
-    text-shadow: 2px 3px #696969;
-    color: #ffffff;
-    justify-content: center;
-    align-items: center;
-    padding-bottom: 20px;
+.email-address {
+  margin: 4px 0 20px;
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 3.6vw, 1.9rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
-.Header-img{
-    display: flex;
-    align-items: flex-end;
-    align-content: space-around;
-    flex-wrap: wrap;
-    flex-direction: column-reverse;
-    justify-content: space-between;
-    padding-bottom: 10px;
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 20px;
 }
 
-.Header-img img{
-    border-radius: 10px;
-    width: auto;
-    height: 25dvh;
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color 0.2s, transform 0.2s;
 }
 
-#contact {
-    color: #ffffff;
-    font-size: 25px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    /* Responsive height based on viewport */
-    height: min-content;
-    margin: 0;
-    padding: 0 1rem 20px;
+.contact-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
 }
 
-.button {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 20px;
-    background-color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-right: 15px;
-    /* Allow text wrapping if content overflows */
-    white-space: normal;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    /* Add ellipsis (...) if content overflows */
+.contact-title {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
-.button:hover {
-    background-color: #b8b8b8;
-}
-
-.button img {
-    margin-right: 10px;
-    width: 45px;
-    height: 40px;
-}
-
-.button span {
-    color: black;
-    font-weight: bold;
-    font-size: 20px;
-}
-
-.button-Name{
-    bottom: 1vh;
-    position: relative;
-}
-
-@media (max-width: 700px) {
-    #contact {
-        font-size: 18px;
-        align-items: stretch;
-    }
-
-    .button {
-        width: 100%;
-        justify-content: center;
-        text-align: center;
-        margin-right: 0;
-    }
-
-    .button span {
-        font-size: 16px;
-        overflow-wrap: anywhere;
-    }
+.contact-value {
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }

@@ -5,53 +5,60 @@ import YouTubeVideo from '../Function/YoutubeLoad.jsx';
 
 function WorkDetail() {
   const { workId } = useParams();
-  const index = Number(workId);
-  const work = Number.isInteger(index) ? data[index] : undefined;
+  // Older links used the position in the list (/MyWork/0), so keep them working.
+  const work = data.find((item) => item.slug === workId) ?? data[workId];
 
   if (!work) {
     return (
-      <div className="work-detail">
-        <div className="work-detail-container">
-          <h1>Work not found</h1>
-          <Link className="work-link" to="/MyWork">Back to My Work</Link>
-        </div>
+      <div className="wrap section">
+        <h1>Project not found</h1>
+        <p><Link className="text-link" to="/MyWork">Back to all projects</Link></p>
       </div>
     );
   }
 
   return (
-    <div className="work-detail">
-      <div className="work-detail-container">
-        <p className="work-status">{work.status}</p>
-        <h1>{work.name}</h1>
+    <>
+      <div className="page-head">
+        <div className="wrap">
+          <Link className="back-link" to="/MyWork">← All projects</Link>
+          <h1>{work.name}</h1>
+          <p>{work.status}</p>
+        </div>
+      </div>
 
-        <div className="work-media">
-          {work.video ? (
-            <video autoPlay muted loop playsInline controls className="work-video">
-              <source src={work.video} type="video/mp4" />
-            </video>
-          ) : work.youtube ? (
-            <div className="work-youtube">
-              <YouTubeVideo videoId={work.youtube} />
+      <div className="wrap section detail">
+        <div className="detail-media">
+          {work.youtube ? (
+            <div className="detail-youtube">
+              <YouTubeVideo videoId={work.youtube} title={work.name} />
             </div>
+          ) : work.video ? (
+            <video key={work.slug} src={work.video} autoPlay muted loop playsInline controls />
           ) : (
-            <img src={work.gif || work.img} alt={work.name} className="work-image" />
+            <img src={work.gif || work.img} alt={work.name} />
           )}
         </div>
 
-        <p className="work-description">{work.dis}</p>
-
-        <div className="work-actions">
-          <Link className="work-link" to="/MyWork">Back to My Work</Link>
-          {work.link ? (
-            <a className="work-link" href={work.link} target="_blank" rel="noopener noreferrer">Github</a>
-          ) : null}
-          {work.itch ? (
-            <a className="work-link" href={work.itch} target="_blank" rel="noopener noreferrer">Play / Itch</a>
-          ) : null}
-        </div>
+        <aside className="panel detail-info">
+          <h2>Overview</h2>
+          <p>{work.dis}</p>
+          {work.role && (
+            <>
+              <h2>My role</h2>
+              <p>{work.role}</p>
+            </>
+          )}
+          <ul className="tags">
+            {work.tags.map((tag) => <li key={tag}>{tag}</li>)}
+          </ul>
+          <div className="actions">
+            {work.itch && <a className="btn btn-primary" href={work.itch} target="_blank" rel="noopener noreferrer">Play on Itch.io</a>}
+            {work.link && <a className="btn" href={work.link} target="_blank" rel="noopener noreferrer">{work.linkLabel ?? 'View on GitHub'}</a>}
+          </div>
+        </aside>
       </div>
-    </div>
+    </>
   );
 }
 

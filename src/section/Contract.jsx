@@ -1,43 +1,62 @@
-import './Contract.css'
-import { Box, Tooltip, Wrap, WrapItem } from '@chakra-ui/react';
-import photo from "../Image/MyPhoto.jpg";
-import resumeFile from "../File/thanadul_resume.pdf";
+import './Contract.css';
+import { useState } from 'react';
+import resumeFile from '../File/thanadul_resume.pdf';
 
-function Contract(){
-    return(
-        <div className="contact"><br/>
-            <h1 className='Header-Contract'>Contract</h1>
-            <br/>
-                <div className="Header-img">
-                    <img src={photo}/>
-                </div>
-            <br/>
-            <div id='contact'>
-                <div className="button">
-                    <a href="mailto:thanadul.sod.work@gmail.com">
-                        <img src="https://i.pinimg.com/originals/b4/cb/42/b4cb42a5d991a2ac4ed042939674297c.png" alt="Email icon"/>
-                    </a>
-                    <span>Thanadul.sod.work@gmail.com</span>
-                </div>
-                <button className="button">
-                    <a href="https://github.com/ThwDog" target="_blank">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Octicons-mark-github.svg/640px-Octicons-mark-github.svg.png" alt="git icon"/>
-                        <span className="button-Name">Github</span>
-                    </a>
-                </button>
-                
-                <button className="button">
-                    <a href= {resumeFile} download>
-                        <img src="https://uxwing.com/wp-content/themes/uxwing/download/file-and-folder-type/page-file-icon.png" alt="file icon"/>
-                        <span className="button-Name"> Download Resume </span>
-                    </a>
-                </button>
-            </div>
+const email = 'thanadul.sod.work@gmail.com';
 
-                
-                
-        </div> 
-    );
+const channels = [
+  { title: 'GitHub', value: 'github.com/ThwDog', href: 'https://github.com/ThwDog' },
+  { title: 'LeetCode', value: 'leetcode.com/u/ThwDog', href: 'https://leetcode.com/u/ThwDog/' },
+  { title: 'YouTube', value: '@td_gd2765', href: 'https://www.youtube.com/@td_gd2765/videos' },
+  { title: 'YouTube (work)', value: '@ThwDog_Work', href: 'https://www.youtube.com/@ThwDog_Work' },
+];
+
+function Contract() {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(email).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }).catch(() => {});
+  };
+
+  return (
+    <>
+      <div className="page-head">
+        <div className="wrap">
+          <p className="eyebrow">Contact</p>
+          <h1>Let&apos;s talk about your next game</h1>
+          <p>I am open to game developer opportunities and collaborations. Email is the best way to reach me.</p>
+        </div>
+      </div>
+
+      <div className="wrap section">
+        <div className="panel email-card">
+          <p className="contact-title">Email</p>
+          <p className="email-address">{email}</p>
+          <div className="actions">
+            <a className="btn btn-primary" href={`mailto:${email}`}>Send an email</a>
+            <button type="button" className="btn" onClick={copyEmail}>
+              {copied ? 'Copied ✓' : 'Copy address'}
+            </button>
+            <a className="btn" href={resumeFile} download>Download résumé</a>
+          </div>
+        </div>
+
+        <ul className="contact-list">
+          {channels.map((channel) => (
+            <li key={channel.title}>
+              <a className="panel contact-card" href={channel.href} target="_blank" rel="noopener noreferrer">
+                <span className="contact-title">{channel.title}</span>
+                <span className="contact-value">{channel.value}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
 }
 
 export default Contract;

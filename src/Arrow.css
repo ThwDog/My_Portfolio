@@ -1,34 +1,23 @@
-.stp
-{
-    all: unset;
-    position: fixed;
-    bottom: 25px;
-    right: 30px;
-    height: 50px;
-    width: 50px;
-    background: rgba(19, 19, 19, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
-    opacity: 0.85;
-    border-radius: 99%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-.stp:hover
-{
-    opacity: 1;
-    transform: translateY(-2px);
+.stp {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
 }
 
-.stp .arrow-up
-{
-    height: 15px;
-    width: 15px;
-    border-left: 4px solid white;
-    border-bottom: 4px solid white;
-    transform: rotate(135deg);
-    margin-bottom: -10px;
-    pointer-events: none;
+.stp i {
+  width: 11px;
+  height: 11px;
+  border-left: 2px solid var(--accent);
+  border-top: 2px solid var(--accent);
+  transform: translateY(3px) rotate(45deg);
 }
