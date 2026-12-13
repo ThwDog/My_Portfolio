@@ -67,7 +67,7 @@ const data = [
         video: mod,
         dis: 'A 2D platform game created for Global Game Jam 2023.',
         tags: ['2D', 'Platformer', 'Game jam'],
-        link: 'https://github.com/ThwDog/Mod_Game',
+        link: 'https://github.com/ThwDog/Root-Runner',
     },
     {
         slug: 'survive',
