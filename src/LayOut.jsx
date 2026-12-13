@@ -35,6 +35,7 @@ export default function LayOut() {
         <div className="wrap">
           <p>© {new Date().getFullYear()} Thanadul Sodsangsook</p>
           <ul>
+            <li><a href="https://www.linkedin.com/in/thanadul-sodsangsook-780346456" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href="https://github.com/ThwDog" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="https://leetcode.com/u/ThwDog/" target="_blank" rel="noopener noreferrer">LeetCode</a></li>
             <li><Link to="/Contract">Contact</Link></li>
