@@ -17,7 +17,7 @@ const data = [
         dis: 'A 3D top-down puzzle and story game that blends in a 2D art style.',
         role: 'Programmer, VFX artist, shader programmer and story writer.',
         tags: ['Unity', '3D', 'Puzzle', 'Shaders'],
-        link: 'https://github.com/ThwDog/GameProject2_Year3',
+        link: 'https://github.com/ThwDog/Light-to-the-Ashes',
         youtube: 'pz4bCJTtc5w',
         itch: 'https://thwdog.itch.io/light-to-the-ashes',
     },
