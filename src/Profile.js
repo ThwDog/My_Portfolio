@@ -40,8 +40,9 @@ export const skills = [
     sections: [
       ['Game engine', [['Unity'], ['Godot']]],
       ['Technologies', [['WebGL'], ['HTML5'], ['DirectX'], ['OpenGL'], ['Vulkan']], 'DirectX, OpenGL and Vulkan: used through Unity and Godot.'],
-      ['Languages', [['C#', 'Intermediate'], ['GDScript', 'Intermediate'], ['Python', 'Intermediate'], ['HTML & CSS', 'Intermediate'], ['HLSL', 'Basic'], ['C++', 'Basic'], ['JavaScript', 'Basic']]],
-      ['Server language', [['Java', 'Basic']]],
+      ['Languages', [['C#', 'Intermediate'], ['GDScript', 'Intermediate'], ['Python', 'Intermediate'], ['HTML & CSS', 'Intermediate'], ['HLSL', 'Basic'], ['C++', 'Basic']]],
+      ['Server language', [['Node.js (JavaScript)', 'Basic']]],
+      ['Server tools', [['PostgreSQL'], ['pgAdmin 4'], ['Docker Desktop']]],
       ['Game server', [['Photon Engine']], 'Used through its Unity libraries.'],
     ],
   },

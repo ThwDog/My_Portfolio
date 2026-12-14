@@ -1,7 +1,7 @@
 import './StackTree.css';
 
 // Skill groups feed into client and server, which join into one role.
-const serverGroups = ['Server language', 'Game server'];
+const serverGroups = ['Server language', 'Server tools', 'Game server'];
 
 export default function StackTree({ title, sections }) {
   const branches = [
