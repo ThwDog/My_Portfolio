@@ -12,6 +12,7 @@ export default function StackTree({ title, sections }) {
   return (
     <div className="panel band-dark stack reveal">
       <h3>{title}</h3>
+      <p className="stack-legend"><span className="star">★</span> Skills I am confident in</p>
       <div className="stack-tree">
         <ul className="branches">
           {branches.map(([side, groups]) => (
@@ -22,10 +23,10 @@ export default function StackTree({ title, sections }) {
                     <div className="node">
                       <h4>{heading}</h4>
                       <ul className="chips">
-                        {items.map(([name, level]) => (
-                          <li key={name}>
+                        {items.map(([name, confident]) => (
+                          <li key={name} className={confident ? 'confident' : undefined}>
                             {name}
-                            {level && <small>{level}</small>}
+                            {confident && <span className="star" role="img" aria-label="confident">★</span>}
                           </li>
                         ))}
                       </ul>

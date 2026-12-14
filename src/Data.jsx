@@ -11,6 +11,7 @@ import maze from "./Image/Maze_spatial.mp4";
 const data = [
     {
         slug: 'light-to-the-ashes',
+        recommended: true,
         status: 'University Project',
         name: 'Light to the Ashes',
         img: 'https://img.itch.zone/aW1nLzE4ODQ4Nzc4LnBuZw==/347x500/KNACmK.png',
@@ -23,6 +24,7 @@ const data = [
     },
     {
         slug: 'donkey-kong',
+        recommended: true,
         status: 'University Project',
         name: 'Donkey Kong Remake',
         img: 'https://img.itch.zone/aW1nLzE4ODYyNjIzLnBuZw==/347x500/oqwLyJ.png',

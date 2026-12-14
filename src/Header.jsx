@@ -158,7 +158,7 @@ function Header() {
                     ? group.sections.map(([heading, items, note]) => (
                         <li key={heading}>
                           {heading}
-                          <span> — {items.map(([name]) => name).join(', ')}{note && ` (${note.replace(/\.$/, '')})`}</span>
+                          <span> — {items.map(([name, confident]) => (confident ? `${name} ★` : name)).join(', ')}{note && ` (${note.replace(/\.$/, '')})`}</span>
                         </li>
                       ))
                     : group.items.map(([name, level]) => (

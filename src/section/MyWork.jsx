@@ -5,6 +5,7 @@ import Grid from '../Function/Grid.jsx';
 
 const filters = [
   { id: 'all', label: 'All', match: () => true },
+  { id: 'recommended', label: '★ Recommended', match: (work) => work.recommended },
   { id: 'university', label: 'University', match: (work) => work.status === 'University Project' },
   { id: 'jam', label: 'Game jams', match: (work) => work.status.startsWith('Global Game Jam') },
 ];

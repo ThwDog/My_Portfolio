@@ -71,8 +71,18 @@
   border-radius: 999px;
 }
 
-.chips small {
-  font-size: 0.7rem;
+.chips li.confident {
+  border-color: var(--accent);
+}
+
+.star {
+  color: #f5c542;
+}
+
+.stack-legend {
+  margin: -10px 0 18px;
+  font-size: 0.78rem;
+  text-align: center;
   color: var(--muted);
 }
 

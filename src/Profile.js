@@ -33,15 +33,16 @@ export const education = [
   },
 ];
 
+// In the game dev stack, `true` marks a skill I am confident in (shown with a star).
 export const skills = [
   { title: 'Game development', items: [['Unity & C#', 'intermediate'], ['AI-assisted development (vibe coding)', 'Intermediate'], ['Design patterns', 'Intermediate'], ['Godot (GDScript)', 'intermediate'], ['Shaders (HLSL)', 'Basic'], ['3D & VFX', 'Basic']] },
   {
     title: 'Game dev stack',
     sections: [
-      ['Game engine', [['Unity'], ['Godot']]],
+      ['Game engine', [['Unity', true], ['Godot']]],
       ['Technologies', [['WebGL'], ['HTML5'], ['DirectX'], ['OpenGL'], ['Vulkan']], 'DirectX, OpenGL and Vulkan: used through Unity and Godot.'],
-      ['Languages', [['C#', 'Intermediate'], ['GDScript', 'Intermediate'], ['Python', 'Intermediate'], ['HTML & CSS', 'Intermediate'], ['HLSL', 'Basic'], ['C++', 'Basic']]],
-      ['Server language', [['Node.js (JavaScript)', 'Basic']]],
+      ['Languages', [['C#', true], ['GDScript'], ['Python'], ['HTML & CSS'], ['HLSL'], ['C++']]],
+      ['Server language', [['Node.js (JavaScript)']]],
       ['Server tools', [['PostgreSQL'], ['pgAdmin 4'], ['Docker Desktop']]],
       ['Game server', [['Photon Engine']], 'Used through its Unity libraries.'],
     ],
