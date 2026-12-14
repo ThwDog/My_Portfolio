@@ -2,12 +2,13 @@ import './MyWork.css';
 import { useSearchParams } from 'react-router-dom';
 import { data } from '../Data.jsx';
 import Grid from '../Function/Grid.jsx';
+import FilterMenu from '../Function/FilterMenu.jsx';
 
 const filters = [
-  { id: 'all', label: 'All', match: () => true },
-  { id: 'recommended', label: '★ Recommended', match: (work) => work.recommended },
-  { id: 'university', label: 'University', match: (work) => work.status === 'University Project' },
-  { id: 'jam', label: 'Game jams', match: (work) => work.status.startsWith('Global Game Jam') },
+  { id: 'all', label: 'All projects', icon: '▦\uFE0E', match: () => true },
+  { id: 'recommended', label: 'Recommended', icon: '★\uFE0E', match: (work) => work.recommended },
+  { id: 'university', label: 'University', icon: '◆\uFE0E', match: (work) => work.status === 'University Project' },
+  { id: 'jam', label: 'Game jams', icon: '⚑\uFE0E', match: (work) => work.status.startsWith('Global Game Jam') },
 ];
 
 const searchText = (work) =>
@@ -51,18 +52,12 @@ function MyWork() {
               placeholder="Search name, genre or skill"
               aria-label="Search projects"
             />
-            <div className="filters" role="group" aria-label="Filter projects">
-              {filters.map((filter) => (
-                <button
-                  key={filter.id}
-                  type="button"
-                  aria-pressed={filter === active}
-                  onClick={() => update('type', filter.id === 'all' ? '' : filter.id)}
-                >
-                  {filter.label} <span>{found.filter(filter.match).length}</span>
-                </button>
-              ))}
-            </div>
+            <FilterMenu
+              label="Filter projects"
+              options={filters.map((filter) => ({ ...filter, count: found.filter(filter.match).length }))}
+              value={active.id}
+              onChange={(id) => update('type', id === 'all' ? '' : id)}
+            />
           </div>
 
           <p className="result-count" role="status">

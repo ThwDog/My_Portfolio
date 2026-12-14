@@ -17,7 +17,7 @@ export const education = [
   {
     title: "Bachelor's Degree, Computer Game and Esports",
     place: 'Rangsit University',
-    period: '2022 – December 2026',
+    period: '2022 – 2026 · Graduated',
     text: 'GPA 3.75. Activities: Jiu-Jitsu club and game jam competitions.',
   },
   {
