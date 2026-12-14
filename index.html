@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a1410" />
+    <meta name="theme-color" content="#0f1110" />
     <meta
       name="description"
       content="Thanadul Sodsangsook, game developer in Thailand. Unity, C#, shaders and gameplay programming."
@@ -13,15 +13,14 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" />
     <title>Thanadul Sodsangsook | Game Developer</title>
     <script>
       // Set the theme before the page paints, so it does not flash.
       (function () {
         var saved;
         try { saved = localStorage.getItem('theme'); } catch (e) {}
-        var light = window.matchMedia('(prefers-color-scheme: light)').matches;
-        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : light ? 'light' : 'dark';
+        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
       })();
     </script>
   </head>

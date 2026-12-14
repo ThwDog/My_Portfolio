@@ -27,8 +27,10 @@ export default function NavBar({ theme, onToggleTheme }) {
     <header className="nav">
       <div className="wrap nav-inner">
         <Link to="/" className="nav-brand" onClick={() => setOpen(false)}>
-          Thanadul<span> Sodsangsook</span>
+          <strong>thanadul</strong>sodsangsook
         </Link>
+
+        <Link to="/Contract" className="nav-cta">Hire me</Link>
 
         <button
           type="button"

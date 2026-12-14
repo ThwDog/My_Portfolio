@@ -1,0 +1,86 @@
+.journey {
+  position: relative;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.journey::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+  opacity: 0.8;
+}
+
+.journey li {
+  position: relative;
+  width: 50%;
+  padding: 0 38px 56px 0;
+  text-align: right;
+}
+
+.journey li:nth-child(odd) {
+  margin-left: 50%;
+  padding: 0 0 56px 38px;
+  text-align: left;
+}
+
+.journey li::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  right: -9px;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.journey li:nth-child(odd)::before {
+  right: auto;
+  left: -9px;
+}
+
+.journey h3 {
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+}
+
+.journey-place {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.journey p + p {
+  margin-top: 10px;
+  font-size: 0.94rem;
+}
+
+.journey .btn {
+  margin-top: 18px;
+}
+
+@media (max-width: 700px) {
+  .journey::before {
+    left: 8px;
+  }
+
+  .journey li,
+  .journey li:nth-child(odd) {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 40px 36px;
+    text-align: left;
+  }
+
+  .journey li::before,
+  .journey li:nth-child(odd)::before {
+    right: auto;
+    left: 0;
+  }
+}

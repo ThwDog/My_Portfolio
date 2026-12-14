@@ -5,7 +5,7 @@ import resumeFile from '../File/thanadul_resume.pdf';
 const email = 'thanadul.sod.work@gmail.com';
 
 const channels = [
-  { title: 'LinkedIn', value: 'linkedin.com/in/thanadul-sodsangsook-780346456', href: 'https://www.linkedin.com/in/thanadul-sodsangsook-780346456' },
+  { title: 'LinkedIn', value: 'in/thanadul-sodsangsook-780346456', href: 'https://www.linkedin.com/in/thanadul-sodsangsook-780346456' },
   { title: 'GitHub', value: 'github.com/ThwDog', href: 'https://github.com/ThwDog' },
   { title: 'LeetCode', value: 'leetcode.com/u/ThwDog', href: 'https://leetcode.com/u/ThwDog/' },
   { title: 'YouTube', value: '@td_gd2765', href: 'https://www.youtube.com/@td_gd2765/videos' },

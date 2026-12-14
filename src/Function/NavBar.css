@@ -3,8 +3,9 @@
   inset: 0 0 auto 0;
   height: var(--nav-h);
   z-index: 100;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  background: rgba(20, 23, 22, 0.88);
+  backdrop-filter: blur(10px);
 }
 
 .nav-inner {
@@ -17,18 +18,18 @@
 .nav-brand {
   margin-right: auto;
   font-family: var(--display);
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  font-weight: 300;
 }
 
-.nav-brand span {
-  color: var(--accent);
+.nav-brand strong {
+  font-weight: 600;
 }
 
 .nav-menu {
   display: flex;
   gap: 28px;
-  margin-right: 16px;
+  margin-right: auto;
 }
 
 .nav-menu a {
@@ -45,8 +46,26 @@
 }
 
 .nav-menu a.active {
-  color: var(--ink);
+  color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+/* A solid button inside a thin offset frame. */
+.nav-cta {
+  order: 1;
+  padding: 8px 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #fff;
+  background: #0d8f7c;
+  box-shadow: 0 0 0 6px rgba(20, 23, 22, 1), 0 0 0 7px #7d8684;
+  margin-right: 10px;
+}
+
+.nav-cta:hover {
+  background: #096457;
 }
 
 .nav-theme {
@@ -88,6 +107,10 @@
 @media (max-width: 700px) {
   .nav-brand {
     font-size: 1rem;
+  }
+
+  .nav-cta {
+    display: none;
   }
 
   .nav-toggle {

@@ -1,35 +1,51 @@
+/* Light mode mixes white and charcoal sections; dark mode is charcoal throughout. */
 :root {
-  --bg: #0a1410;
-  --surface: #101e18;
-  --surface-2: #172a22;
-  --ink: #e9f2ed;
-  --muted: #9bb3a8;
-  --line: #234035;
-  --accent: #3fcf8e;
-  --accent-hover: #63dca6;
-  --on-accent: #04231a;
-  --glow: rgba(63, 207, 142, 0.14);
-  --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-  --radius: 14px;
-  --nav-h: 68px;
-  --display: 'Space Grotesk', 'Inter', sans-serif;
-  --mono: 'JetBrains Mono', Consolas, monospace;
+  --bg: #ffffff;
+  --surface: #f7f8f8;
+  --surface-2: #eceeee;
+  --ink: #232323;
+  --muted: #5b5f5e;
+  --line: #dcdfde;
+  --accent: #0b7d6d;
+  --accent-hover: #096457;
+  --on-accent: #ffffff;
+  --glow: rgba(13, 153, 135, 0.1);
+  --shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+  --radius: 6px;
+  --nav-h: 70px;
+  --display: 'Poppins', sans-serif;
+  --title: 'Montserrat', 'Poppins', sans-serif;
+  --mono: 'Poppins', sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'],
+.band-dark,
+.nav,
+.page-head {
+  --bg: #0f1110;
+  --surface: #181b1a;
+  --surface-2: #232826;
+  --ink: #f0f2f1;
+  --muted: #a9b3b0;
+  --line: #2e3533;
+  --accent: #17b8a0;
+  --accent-hover: #3ccdb7;
+  --on-accent: #04211c;
+  --glow: rgba(23, 184, 160, 0.12);
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
   color-scheme: dark;
 }
 
-:root[data-theme='light'] {
-  --bg: #f5f8f6;
-  --surface: #ffffff;
-  --surface-2: #e9f1ed;
-  --ink: #0f231b;
-  --muted: #4c655a;
-  --line: #d5e3db;
-  --accent: #0f7650;
-  --accent-hover: #0b5e40;
-  --on-accent: #ffffff;
-  --glow: rgba(15, 118, 80, 0.1);
-  --shadow: 0 16px 36px rgba(16, 50, 36, 0.12);
-  color-scheme: light;
+/* In dark mode the lighter sections stay one shade apart from the darkest ones. */
+:root[data-theme='dark'] {
+  --bg: #171a19;
+  --surface: #1f2322;
+}
+
+.band-dark {
+  background: var(--bg);
+  color: var(--ink);
 }
 
 *,
@@ -46,7 +62,7 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   background: var(--bg);
   color: var(--ink);
@@ -100,44 +116,60 @@ ol {
 }
 
 .section {
-  padding: 64px 0;
+  padding: 80px 0;
 }
 
 .section-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 28px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  margin-bottom: 44px;
 }
 
 .eyebrow {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--accent);
 }
 
 .section-title {
-  margin-top: 6px;
-  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  font-family: var(--title);
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 120px;
+  height: 1px;
+  margin: 18px auto 0;
+  background: var(--muted);
+  opacity: 0.6;
 }
 
 .page-head {
-  padding: 56px 0 40px;
-  border-bottom: 1px solid var(--line);
-  background: radial-gradient(70% 140% at 15% 0%, var(--glow), transparent 70%);
+  padding: 72px 0 52px;
+  text-align: center;
+  color: var(--ink);
+  background: var(--bg);
 }
 
 .page-head h1 {
   margin-top: 8px;
-  font-size: clamp(2.1rem, 5.4vw, 3.2rem);
+  font-family: var(--title);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: clamp(1.7rem, 5vw, 2.8rem);
 }
 
 .page-head p:not(.eyebrow) {
-  margin-top: 10px;
+  margin: 10px auto 0;
   max-width: 62ch;
   color: var(--muted);
 }
@@ -171,13 +203,15 @@ ol {
   min-height: 46px;
   padding: 10px 22px;
   font: inherit;
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   text-align: center;
   color: var(--ink);
   background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
   cursor: pointer;
   transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
 }
@@ -198,6 +232,12 @@ ol {
   border-color: var(--accent-hover);
 }
 
+.btn-light {
+  background: #f8f8f8;
+  border-color: #f8f8f8;
+  color: #161818;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -216,21 +256,43 @@ ol {
 .footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.9rem;
-  padding: 28px 0;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 48px 0 28px;
 }
 
-.footer .wrap {
+.footer-contact {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: space-around;
+  gap: 32px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.footer-contact li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 12px;
+  color: var(--ink);
 }
 
-.footer ul {
+.footer-contact svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  justify-content: center;
+  gap: 24px;
+  margin: 36px 0 12px;
 }
 
 .footer a:hover {
@@ -257,7 +319,7 @@ ol {
 
 @media (max-width: 600px) {
   .section {
-    padding: 44px 0;
+    padding: 52px 0;
   }
 
   .wrap {

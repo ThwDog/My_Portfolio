@@ -101,3 +101,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.about .stack {
+  margin-bottom: 24px;
+}
